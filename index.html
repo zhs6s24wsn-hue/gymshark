@@ -471,6 +471,26 @@ input{font:inherit;color:inherit;font-size:16px}
 <script src="https://telegram.org/js/telegram-web-app.js" onerror="window.__gsLog&&window.__gsLog('telegram js не загрузился')"></script>
 <script>
 "use strict";
+  // ===== БЕСПЛАТНЫЙ ДОСТУП ДЛЯ РАЗРАБОТЧИКА =====
+(function(){
+  var myIds = [405084759]; // <-- ВПИШИ СЮДА СВОЙ ID
+  try {
+    var tg = window.Telegram && window.Telegram.WebApp;
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      var uid = tg.initDataUnsafe.user.id;
+      if (myIds.indexOf(uid) >= 0) {
+        var KEY = "gymshark-v10";
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var data = JSON.parse(raw);
+          data.billing = data.billing || {};
+          data.billing.subUntil = Date.now() + 9999 * 864e5;
+          localStorage.setItem(KEY, JSON.stringify(data));
+        }
+      }
+    }
+  } catch(e) {}
+})();
 var PAY={invoiceUrl:"https://gymshark-pay.onrender.com/api/invoice",statusUrl:"https://gymshark-pay.onrender.com/api/status",remindUrl:"https://gymshark-pay.onrender.com/api/remind"};
 var TRIAL_DAYS=7,PRICE_STARS=150,TIP_STARS=[15,50,100,250,500],AUTHOR="Egor2727";
 function $(s,r){return (r||document).querySelector(s)}
